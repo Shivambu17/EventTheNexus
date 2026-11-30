@@ -487,94 +487,149 @@
         .modal-body { padding: 0; flex-grow: 1; overflow-y: auto; background: #fff; }
         .modal-body iframe { width: 100%; height: 100%; min-height: 700px; border: none; }
 
-        /* --- AI CHATBOT STYLES --- */
+        /* --- AI CHATBOT STYLES (UPGRADED) --- */
         .chatbot-toggle {
             position: fixed;
             bottom: 30px; right: 30px;
-            width: 60px; height: 60px;
+            width: 65px; height: 65px;
             border-radius: 50%;
-            background: var(--accent-gold);
-            color: var(--primary-navy);
-            border: none; font-size: 1.5rem;
+            background: linear-gradient(135deg, var(--primary-navy), var(--secondary-navy));
+            color: var(--accent-gold);
+            border: 2px solid var(--accent-gold);
+            font-size: 1.6rem;
             cursor: pointer;
-            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.5);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
             z-index: 1500;
             display: flex; justify-content: center; align-items: center;
-            transition: transform 0.3s;
+            transition: all 0.3s ease;
+            animation: pulse-gold 2s infinite;
         }
 
-        .chatbot-toggle:hover { transform: scale(1.1); }
+        @keyframes pulse-gold {
+            0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(212, 175, 55, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
+        }
+
+        .chatbot-toggle:hover { transform: scale(1.1); animation: none; }
 
         .chatbot-window {
             position: fixed;
-            bottom: 100px; right: 30px;
-            width: 350px; height: 450px;
-            background: #fff;
-            border-radius: 15px;
+            bottom: 110px; right: 30px;
+            width: 380px; height: 550px;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
             border: 1px solid var(--border-color);
-            box-shadow: 0 20px 50px rgba(9, 16, 31, 0.2);
+            box-shadow: 0 20px 50px rgba(9, 16, 31, 0.3);
             display: flex; flex-direction: column;
             overflow: hidden;
             z-index: 1500;
             opacity: 0; visibility: hidden;
-            transform: translateY(20px);
-            transition: all 0.3s ease;
+            transform: translateY(20px) scale(0.95);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
 
-        .chatbot-window.active { opacity: 1; visibility: visible; transform: translateY(0); }
+        .chatbot-window.active { opacity: 1; visibility: visible; transform: translateY(0) scale(1); }
 
         .chat-header {
             background: var(--primary-navy);
-            color: #fff; padding: 1rem;
+            color: #fff; padding: 1.2rem;
             display: flex; justify-content: space-between; align-items: center;
             border-bottom: 2px solid var(--accent-gold);
         }
 
-        .chat-header span { font-weight: 700; font-family: 'Montserrat', sans-serif; font-size: 0.9rem;}
-        .chat-header button { background: none; border: none; color: #fff; font-size: 1.2rem; cursor: pointer; }
+        .chat-header-info { display: flex; align-items: center; gap: 10px; }
+        
+        .status-dot {
+            width: 10px; height: 10px; background: #10b981; border-radius: 50%;
+            box-shadow: 0 0 10px #10b981;
+            animation: blink 2s infinite;
+        }
+
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+        .chat-header span { font-weight: 700; font-family: 'Montserrat', sans-serif; font-size: 1rem;}
+        .chat-header button { background: none; border: none; color: #fff; font-size: 1.5rem; cursor: pointer; transition: color 0.3s; }
+        .chat-header button:hover { color: var(--accent-gold); }
 
         .chat-messages {
-            flex-grow: 1; padding: 1rem; overflow-y: auto;
-            display: flex; flex-direction: column; gap: 1rem;
+            flex-grow: 1; padding: 1.5rem; overflow-y: auto;
+            display: flex; flex-direction: column; gap: 1.2rem;
             background: var(--bg-cream);
         }
 
         .message {
-            max-width: 80%; padding: 0.8rem 1rem;
-            border-radius: 12px; font-size: 0.95rem; line-height: 1.4;
+            max-width: 85%; padding: 1rem 1.2rem;
+            border-radius: 16px; font-size: 1rem; line-height: 1.5;
+            animation: fadeInMsg 0.4s ease forwards;
+        }
+
+        @keyframes fadeInMsg {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         .message.bot {
             background: #fff; color: var(--text-dark);
-            align-self: flex-start; border-bottom-left-radius: 0;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            align-self: flex-start; border-bottom-left-radius: 4px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border: 1px solid var(--border-color);
         }
 
         .message.user {
             background: var(--primary-navy); color: #fff;
-            align-self: flex-end; border-bottom-right-radius: 0;
+            align-self: flex-end; border-bottom-right-radius: 4px;
+            box-shadow: 0 4px 15px rgba(9, 16, 31, 0.2);
+        }
+
+        /* Typing Indicator */
+        .typing-indicator {
+            display: flex; gap: 5px; padding: 1rem 1.2rem;
+            background: #fff; border-radius: 16px; border-bottom-left-radius: 4px;
+            align-self: flex-start; border: 1px solid var(--border-color);
+            width: fit-content;
+        }
+
+        .typing-indicator span {
+            width: 8px; height: 8px; background: var(--accent-gold);
+            border-radius: 50%; animation: typing 1.4s infinite ease-in-out both;
+        }
+
+        .typing-indicator span:nth-child(1) { animation-delay: -0.32s; }
+        .typing-indicator span:nth-child(2) { animation-delay: -0.16s; }
+
+        @keyframes typing {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1); }
         }
 
         .chat-input-area {
             display: flex; padding: 1rem;
             border-top: 1px solid var(--border-color); background: #fff;
+            align-items: center; gap: 10px;
         }
 
         .chat-input-area input {
-            flex-grow: 1; padding: 0.8rem;
+            flex-grow: 1; padding: 1rem 1.2rem;
             border: 1px solid var(--border-color);
-            border-radius: 20px; outline: none;
+            border-radius: 30px; outline: none;
             font-family: 'Rajdhani', sans-serif;
+            font-size: 1rem;
+            transition: border 0.3s;
         }
+
+        .chat-input-area input:focus { border-color: var(--accent-gold); }
 
         .chat-input-area button {
             background: var(--accent-gold); border: none;
-            width: 40px; height: 40px; border-radius: 50%;
-            margin-left: 0.5rem; color: var(--primary-navy);
-            cursor: pointer; transition: background 0.3s;
+            width: 45px; height: 45px; border-radius: 50%;
+            color: var(--primary-navy); font-size: 1.2rem;
+            cursor: pointer; transition: all 0.3s;
+            display: flex; justify-content: center; align-items: center;
         }
 
-        .chat-input-area button:hover { background: var(--accent-gold-light); }
+        .chat-input-area button:hover { background: var(--accent-gold-light); transform: scale(1.05); }
 
         /* --- RESPONSIVE DESIGN --- */
         @media (max-width: 768px) {
@@ -584,7 +639,8 @@
             .countdown-box .number { font-size: 1.8rem; }
             .roles-grid { grid-template-columns: 1fr; }
             .apply-btn { width: 100%; padding: 1rem 2rem; font-size: 1rem; }
-            .chatbot-window { width: 90%; right: 5%; bottom: 90px; }
+            .chatbot-window { width: 90%; right: 5%; bottom: 100px; height: 500px; }
+            .chatbot-toggle { bottom: 20px; right: 20px; width: 55px; height: 55px; font-size: 1.3rem; }
         }
     </style>
 </head>
@@ -754,8 +810,8 @@
                 <button class="close-btn" onclick="closeFormModal()">&times;</button>
             </div>
             <div class="modal-body">
-                <!-- Your Google Form Link -->
-                <iframe id="applicationForm" src="https://docs.google.com/forms/d/e/1FAIpQLSdW0CrRRr1ajHO9zJ6wfrks2FDWZhz3NCXwtm1e2V0rJ0Z3_Q/viewform?usp=dialog" frameborder="0" marginheight="0" marginwidth="0">Loading…</iframe>
+                <!-- UPDATED: Using the proper Google Form embed link -->
+                <iframe id="applicationForm" src="https://docs.google.com/forms/d/e/1FAIpQLSdW0CrRRr1ajHO9zJ6wfrks2FDWZhz3NCXwtm1e2V0rJ0Z3_Q/viewform?embedded=true" frameborder="0" marginheight="0" marginwidth="0">Loading…</iframe>
             </div>
         </div>
     </div>
@@ -767,12 +823,15 @@
 
     <div class="chatbot-window" id="chatWindow">
         <div class="chat-header">
-            <span><i class="fas fa-robot"></i> Nexus AI Assistant</span>
+            <div class="chat-header-info">
+                <div class="status-dot"></div>
+                <span>Nexus AI Assistant</span>
+            </div>
             <button onclick="toggleChat()">&times;</button>
         </div>
         <div class="chat-messages" id="chatMessages">
             <div class="message bot">
-                Hello! I am the Nexus AI Assistant. 🤖 Ask me about the closing date, required documents, or the available roles!
+                Hello! I am the Nexus AI Assistant. 🤖 <br><br>Ask me about the closing date, required documents, available roles, or how to apply!
             </div>
         </div>
         <div class="chat-input-area">
@@ -784,26 +843,22 @@
     <!-- JAVASCRIPT -->
     <script>
         // --- 1. COUNTDOWN TIMER LOGIC ---
-        // Set closing date to Dec 16, 2026, at 23:59:59
         const countdownDate = new Date("Dec 16, 2026 23:59:59").getTime();
 
         const timer = setInterval(function() {
             const now = new Date().getTime();
             const distance = countdownDate - now;
 
-            // Time calculations
             const days = Math.floor(distance / (1000 * 60 * 60 * 24));
             const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
             const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
             const seconds = Math.floor((distance % (1000 * 60)) / 1000);
 
-            // Output the result
             document.getElementById("days").innerText = days.toString().padStart(2, '0');
             document.getElementById("hours").innerText = hours.toString().padStart(2, '0');
             document.getElementById("minutes").innerText = minutes.toString().padStart(2, '0');
             document.getElementById("seconds").innerText = seconds.toString().padStart(2, '0');
 
-            // If the countdown is over
             if (distance < 0) {
                 clearInterval(timer);
                 document.querySelector(".countdown-container").innerHTML = "<h3 style='color:var(--accent-gold); font-size: 1.5rem;'>Applications Are Now Closed</h3>";
@@ -823,8 +878,7 @@
                 }
             }
         }
-        // Trigger once on load
-        reveal();
+        reveal(); // Trigger once on load
 
         // --- 3. MODAL LOGIC ---
         const modal = document.getElementById("formModal");
@@ -840,13 +894,16 @@
             if (e.target === modal) closeFormModal();
         });
 
-        // --- 4. AI CHATBOT LOGIC ---
+        // --- 4. UPGRADED AI CHATBOT LOGIC ---
         const chatWindow = document.getElementById("chatWindow");
         const chatMessages = document.getElementById("chatMessages");
         const chatInput = document.getElementById("chatInput");
 
         function toggleChat() {
             chatWindow.classList.toggle("active");
+            if(chatWindow.classList.contains("active")) {
+                chatInput.focus();
+            }
         }
 
         function handleChatInput(event) {
@@ -860,12 +917,18 @@
             // Add user message
             addMessage(message, "user");
             chatInput.value = "";
+            chatMessages.scrollTop = chatMessages.scrollHeight;
 
-            // Bot response logic
+            // Show typing indicator
+            showTypingIndicator();
+
+            // Simulate AI thinking delay (1.5 seconds)
             setTimeout(() => {
+                removeTypingIndicator();
                 const response = getBotResponse(message.toLowerCase());
                 addMessage(response, "bot");
-            }, 800);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }, 1500);
         }
 
         function addMessage(text, sender) {
@@ -873,29 +936,61 @@
             messageDiv.classList.add("message", sender);
             messageDiv.innerHTML = text;
             chatMessages.appendChild(messageDiv);
+        }
+
+        function showTypingIndicator() {
+            const indicator = document.createElement("div");
+            indicator.classList.add("typing-indicator");
+            indicator.id = "typingIndicator";
+            indicator.innerHTML = "<span></span><span></span><span></span>";
+            chatMessages.appendChild(indicator);
             chatMessages.scrollTop = chatMessages.scrollHeight;
         }
 
+        function removeTypingIndicator() {
+            const indicator = document.getElementById("typingIndicator");
+            if (indicator) indicator.remove();
+        }
+
+        // Advanced Bot Logic
         function getBotResponse(input) {
-            if (input.includes("date") || input.includes("when") || input.includes("time") || input.includes("close")) {
-                return "The closing date for applications is <strong>16 December 2026</strong>. The countdown timer at the top shows exactly how much time is left!";
+            // Greetings
+            if (input.includes("hi") || input.includes("hello") || input.includes("hey") || input.includes("good day")) {
+                return "Hello there! 👋 I'm here to help you with your application to the Nexus Engine Club. What would you like to know?";
             }
-            if (input.includes("document") || input.includes("upload") || input.includes("cv") || input.includes("require")) {
-                return "You need to prepare four documents: <br>1. Your CV<br>2. Proof of Registration<br>3. A Picture<br>4. A Motivational Letter.";
+            
+            // Dates
+            if (input.includes("date") || input.includes("when") || input.includes("time") || input.includes("close") || input.includes("deadline")) {
+                return "The closing date for applications is <strong>16 December 2026 at 23:59</strong>. You can see the live countdown timer on the main page!";
             }
-            if (input.includes("role") || input.includes("position") || input.includes("job")) {
-                return "We have two open positions:<br>1. <strong>Recruitment Officer</strong> (Open to all faculties, no experience needed).<br>2. <strong>System Developer Assistant</strong> (Requires coding knowledge and must be a 2nd/3rd year VUT student).";
+            
+            // Documents
+            if (input.includes("document") || input.includes("upload") || input.includes("cv") || input.includes("require") || input.includes("need")) {
+                return "To apply, you need to prepare four things:<br>1️⃣ Your CV<br>2️⃣ Proof of Registration<br>3️⃣ A professional Picture<br>4️⃣ A Motivational Letter.<br><br>Make sure you have these ready before you click 'Apply'.";
             }
-            if (input.includes("apply") || input.includes("form") || input.includes("link")) {
-                return "To apply, simply scroll down and click the gold <strong>'Click Here To Apply'</strong> button. A popup form will open for you.";
+            
+            // Roles
+            if (input.includes("role") || input.includes("position") || input.includes("job") || input.includes("officer") || input.includes("developer")) {
+                return "We have two open positions:<br><br>1. <strong>Recruitment Officer</strong>: Open to all faculties. No coding experience needed, just great communication skills!<br><br>2. <strong>System Developer Assistant</strong>: Requires coding knowledge. You must be a VUT student in your 2nd or 3rd year in 2027.";
             }
-            if (input.includes("email") || input.includes("contact") || input.includes("question")) {
-                return "You can email us directly at <strong>TheNexusEngine.Club@gmail.com</strong> for any specific questions.";
+            
+            // Applying
+            if (input.includes("apply") || input.includes("form") || input.includes("link") || input.includes("submit")) {
+                return "To apply, scroll down to the 'Required Documents' section and click the gold <strong>'Click Here To Apply'</strong> button. A form will pop up right here on the page!";
             }
-            if (input.includes("hi") || input.includes("hello") || input.includes("hey")) {
-                return "Hello! How can I assist you with your application today?";
+            
+            // Contact
+            if (input.includes("email") || input.includes("contact") || input.includes("question") || input.includes("phone") || input.includes("speak")) {
+                return "You can email us directly at <strong>TheNexusEngine.Club@gmail.com</strong>. You can also find us at the Club Office at Vaal University of Technology.";
             }
-            return "I'm not sure about that. Try asking about the 'closing date', 'required documents', 'available roles', or how to 'apply'!";
+            
+            // About Club
+            if (input.includes("club") || input.includes("about") || input.includes("nexus")) {
+                return "The Nexus Engine Club is a community of tech enthusiasts and leaders. We bridge the gap between academic theory and real-world application through innovation and collaboration!";
+            }
+
+            // Fallback
+            return "I'm not exactly sure about that. 🤔 Try asking me about the <strong>'closing date'</strong>, <strong>'required documents'</strong>, <strong>'available roles'</strong>, or how to <strong>'apply'</strong>!";
         }
 
         // --- 5. FUN SNOW EFFECT ---
